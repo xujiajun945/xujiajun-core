@@ -15,6 +15,6 @@ public class BigDecimalDeserializer extends StdDeserializer<BigDecimal> {
 
     @Override
     public BigDecimal deserialize(JsonParser p, DeserializationContext ctxt) throws JacksonException {
-        return p.getDecimalValue();;
+        return p.getDecimalValue();
     }
 }
