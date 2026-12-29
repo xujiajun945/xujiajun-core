@@ -46,4 +46,38 @@ public class ResponseData<T> implements Serializable {
 		this.message = responseEnum.getMessage();
 	}
 
+	public ResponseData(BaseResponseEnum responseEnum, T data) {
+		this.code = responseEnum.getCode();
+		this.message = responseEnum.getMessage();
+		this.data = data;
+	}
+
+	public static <T> ResponseData<T> success() {
+		return new ResponseData<>();
+	}
+
+	public static <T> ResponseData<T> success(T data) {
+		return new ResponseData<>(data);
+	}
+
+	public static <T> ResponseData<T> fail() {
+		return new ResponseData<>(BaseResponseEnum.FAIL);
+	}
+
+	public static <T> ResponseData<T> result(Integer code, String message) {
+		return new ResponseData<>(code, message);
+	}
+
+	public static <T> ResponseData<T> result(Integer code, String message, T data) {
+		return new ResponseData<>(code, message, data);
+	}
+
+	public static <T> ResponseData<T> result(BaseResponseEnum responseEnum) {
+		return new ResponseData<>(responseEnum);
+	}
+
+	public static <T> ResponseData<T> result(BaseResponseEnum responseEnum, T data) {
+		return new ResponseData<>(responseEnum, data);
+	}
+
 }
